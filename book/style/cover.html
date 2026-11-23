@@ -1,0 +1,63 @@
+<!doctype html>
+<!-- 表紙（1600×2560px、KDP推奨サイズ）。make_cover.js が {{author}} を差し替えて JPEG にする -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<style>
+  :root { --bg: #0b1424; --ink: #f4f7fb; --mint: #34d3a6; --dim: #7d8ca3; }
+  * { margin: 0; box-sizing: border-box; }
+  body {
+    width: 1600px; height: 2560px; overflow: hidden; position: relative;
+    background:
+      linear-gradient(rgba(255,255,255,.035) 2px, transparent 2px) 0 0 / 80px 80px,
+      linear-gradient(90deg, rgba(255,255,255,.035) 2px, transparent 2px) 0 0 / 80px 80px,
+      radial-gradient(ellipse at 80% 10%, #16324a 0%, transparent 55%),
+      var(--bg);
+    color: var(--ink);
+    font-family: "Noto Sans CJK JP", sans-serif;
+  }
+  .mono { font-family: "Noto Sans Mono CJK JP", monospace; }
+  .top { position: absolute; top: 150px; left: 140px; right: 140px; }
+  .kicker { font-size: 54px; color: var(--mint); letter-spacing: .06em; }
+  h1 { margin-top: 70px; font-size: 250px; line-height: 1.12; font-weight: 900; letter-spacing: .02em; }
+  h1 .bar { display: block; width: 360px; height: 22px; margin-top: 70px; background: var(--mint); }
+  .sub { margin-top: 80px; font-size: 76px; font-weight: 700; line-height: 1.5; }
+  .sub b { color: var(--mint); font-size: 1.25em; }
+  .scenes { margin-top: 40px; font-size: 46px; color: var(--dim); letter-spacing: .04em; }
+
+  /* PRのレビュー画面風のモチーフ */
+  .window {
+    position: absolute; left: 140px; right: 140px; top: 1640px;
+    border: 3px solid #26384f; border-radius: 28px; background: #0f1b2e;
+    padding: 44px 56px 52px; font-size: 44px; line-height: 1.75;
+  }
+  .dots { display: flex; gap: 22px; margin-bottom: 26px; }
+  .dots i { width: 26px; height: 26px; border-radius: 50%; background: #26384f; display: block; }
+  .line { white-space: nowrap; color: #c9d4e3; }
+  .line .p { color: var(--dim); }
+  .line .k { color: var(--mint); font-weight: 700; }
+  .author {
+    position: absolute; left: 140px; right: 140px; bottom: 120px;
+    font-size: 58px; text-align: right; letter-spacing: .08em;
+  }
+</style>
+</head>
+<body>
+  <div class="top">
+    <div class="kicker mono">// 若手エンジニアのための</div>
+    <h1>エンジニア<br>英単語帳<span class="bar"></span></h1>
+    <p class="sub">開発現場で本当に使う<br>英単語<b>250</b>・フレーズ<b>50</b></p>
+    <p class="scenes">会議 ／ Slack ／ GitHub ／ コードレビュー ／ 障害対応</p>
+  </div>
+
+  <div class="window mono">
+    <div class="dots"><i></i><i></i><i></i></div>
+    <div class="line"><span class="p">$</span> git commit -m "<span class="k">Fix typo</span>"</div>
+    <div class="line"><span class="p">&gt;</span> <span class="k">nit:</span> naming could be clearer</div>
+    <div class="line"><span class="p">&gt;</span> <span class="k">LGTM!</span> Ship it.</div>
+    <div class="line"><span class="p">&gt;</span> <span class="k">ETA</span> on the hotfix?</div>
+  </div>
+
+  <div class="author">{{author}}</div>
+</body>
+</html>

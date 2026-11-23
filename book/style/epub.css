@@ -1,0 +1,88 @@
+/* エンジニア英単語帳 — EPUB用スタイル
+   Kindleのモノクロ端末やダークモードでも崩れないよう、背景色に頼らず
+   「線・太さ・大きさ」で区別する。色は補助として1色（ティール）だけ使う。 */
+
+body { margin: 0 3%; line-height: 1.8; }
+p { margin: 0 0 .9em; text-indent: 0; }
+code { font-family: monospace; font-size: .9em; }
+
+/* タイトルページ */
+#title-block-header, .titlepage { text-align: center; }
+h1.title { margin: 30% 0 .4em; padding: 0; border: none; font-size: 2.2em; letter-spacing: .08em; }
+p.subtitle { font-size: 1em; margin: 0 0 3em; }
+p.author { font-size: .95em; }
+
+/* 章の扉 */
+h1 {
+  page-break-before: always;
+  margin: 2.5em 0 1.6em;
+  padding: 0 0 .6em;
+  border-bottom: 3px solid #0f766e;
+  font-size: 1.45em;
+  line-height: 1.45;
+}
+h1 .chapter-num {
+  display: block;
+  margin-bottom: .3em;
+  font-size: .55em;
+  letter-spacing: .25em;
+  color: #0f766e;
+}
+
+/* 1項目 = 1枚のカード */
+section.level2 {
+  margin: 0 0 1.4em;
+  padding: .8em 1em .5em;
+  border: 1px solid #b8c4d0;
+  border-left: 5px solid #0f766e;
+  border-radius: 6px;
+  page-break-inside: avoid;
+}
+h2 { margin: 0 0 .5em; font-size: 1.4em; line-height: 1.35; }
+h2 .num {
+  display: block;
+  font-family: monospace;
+  font-size: .5em;
+  font-weight: normal;
+  letter-spacing: .1em;
+  color: #5b6b7c;
+}
+h2 .pos {
+  font-size: .55em;
+  font-weight: normal;
+  padding: .05em .45em;
+  border: 1px solid #8a99a8;
+  border-radius: 3px;
+  vertical-align: .2em;
+}
+
+/* 意味／例文／和訳／メモ */
+.fields p { margin: .3em 0; }
+.label {
+  font-size: .72em;
+  font-weight: bold;
+  padding: .05em .45em;
+  border: 1px solid #0f766e;
+  border-radius: 3px;
+  color: #0f766e;
+  vertical-align: .1em;
+}
+.example p { font-size: 1.08em; font-weight: bold; }
+/* 「この本の使い方」の見本も本文と同じカードに */
+section.level1 > .fields {
+  margin: 0 0 1.4em;
+  padding: .6em 1em;
+  border: 1px solid #b8c4d0;
+  border-left: 5px solid #0f766e;
+  border-radius: 6px;
+}
+.memo p {
+  margin-top: .6em;
+  padding-top: .5em;
+  border-top: 1px dashed #b8c4d0;
+  font-size: .9em;
+}
+
+/* 目次 */
+nav#toc ol { list-style: none; padding-left: 0; }
+nav#toc li { margin: .5em 0; }
